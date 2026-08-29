@@ -25,6 +25,7 @@ Outputs:
   - model_comparison.png
 """
 
+import os
 import numpy as np
 import pandas as pd
 import joblib
@@ -48,7 +49,7 @@ RAW_FEATURES = [
 # 1. LOAD DATA
 # ------------------------------------------------------------------
 print("Loading dataset...")
-df = pd.read_csv("conveyor_sensor_data.csv", parse_dates=["timestamp"])
+df = pd.read_csv(os.path.join(os.path.dirname(__file__), "..", "data", "conveyor_sensor_data.csv"), parse_dates=["timestamp"])
 df = df.sort_values(["cycle_id", "time_in_cycle_s"]).reset_index(drop=True)
 
 # ------------------------------------------------------------------
