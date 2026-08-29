@@ -1,0 +1,33 @@
+# --- Python ---
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+env/
+
+# --- Node / Frontend ---
+node_modules/
+dist/
+package-lock.json
+.vite/
+
+# --- Logs ---
+*.log
+server.log
+
+# --- OS junk ---
+.DS_Store
+Thumbs.db
+
+# --- Secrets (never commit these) ---
+.env
+.env.local
+*.pem
+*.key
+
+# --- Large/trained artifacts you may regenerate rather than store in git ---
+# (Comment these out if your team WANTS to version-control the trained models directly --
+#  fine for a small hackathon project, but real teams usually use Git LFS or cloud storage instead)
+# ml/models/*.joblib
+# ml/cv/*.pt
