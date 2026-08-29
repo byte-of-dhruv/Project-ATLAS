@@ -1,0 +1,29 @@
+# Core data + ML
+# NOTE: these versions are PINNED to exactly what was used to train the
+# saved models in ml/models/*.joblib. Pickle-based model files (like
+# .joblib) are NOT guaranteed compatible across library versions -- if
+# you install different versions, loading the saved models may warn or
+# fail entirely, even though the code itself is correct. If you ever
+# see a "InconsistentVersionWarning" or "input stream corrupted" error,
+# either (a) install these exact versions, or (b) simplest and most
+# robust: regenerate the models yourself by running
+# `python3 data/generate_dataset.py` then `python3 ml/train_model.py`
+# -- this creates fresh .joblib files that always match whatever
+# versions are installed on your machine.
+numpy==2.4.4
+pandas==3.0.2
+scikit-learn==1.8.0
+xgboost==3.4.1
+matplotlib
+seaborn
+joblib==1.5.3
+
+# Computer vision (optional -- only needed if training/running the CV model)
+torch
+torchvision
+pillow
+
+# Backend API
+fastapi
+uvicorn[standard]
+python-multipart
